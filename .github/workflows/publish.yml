@@ -26,6 +26,11 @@ jobs:
       - name: Build
         run: dotnet build Paperwork.Core.sln --configuration Release --no-restore
 
+      # A tag can't ship with the package's promises broken (form data off unless asked
+      # for, only filled-in fields attached, $fields merging, AddPaperwork validating).
+      - name: Test
+        run: dotnet test Paperwork.Core.sln --configuration Release --no-build --verbosity normal
+
       - name: Pack
         run: dotnet pack Paperwork.Core.sln --configuration Release --no-build --output nupkg
 
