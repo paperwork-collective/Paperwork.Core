@@ -7,19 +7,20 @@
 
     <!-- Package identity -->
     <PackageId>Paperwork.Core</PackageId>
-    <Version>9.12.1</Version>
+    <Version>9.12.2</Version>
     <Authors>paperwork-collective</Authors>
     <Description>Paperwork.Core generates PDF documents from templates. It turns HTML templates with CSS styles and SVG drawing, bound to your data, into PDF documents - with flowing pages, data binding, and referenced images, stylesheets and fonts - on .NET and in Blazor WASM.
 
 It adds a fluent builder, dependency injection and code configuration on top of the Scryber.Core rendering engine. Paperwork.Core is the successor to Scryber.Core, and your Scryber templates carry straight across.
 
 Released under the MIT licence.</Description>
-    <PackageReleaseNotes>9.12.1
+    <PackageReleaseNotes>9.12.2
+
+New
+- IDocumentBuilder.WithAuthToken(name, token) adds a named token to the request, for the services that load a template's content and data - for example .WithAuthToken("Firebase", idToken) for private assets. A blank token adds nothing, and the same name again replaces the earlier token.
 
 Engine
-- Scryber.Core 9.12.1 underneath. An attribute, title or meta content with two expressions in it (title='{{model.first}} {{model.last}}') now binds, svg shapes can be turned about a point with rotate(angle cx cy), and a literal value on a var data-value now gives a clear error saying how to write it. See its own change log.
-
-No changes to the API.
+- Scryber.Core 9.12.2 underneath. Embedded TrueType fonts such as Century Gothic now carry the widths the PDF specification requires, so Acrobat no longer rejects them, and draw accented letters, curly quotes, dashes and the euro sign. Font descriptors carry the font's own weight and metrics. See its own change log.
 
 Full change log: https://paperwork.help/paperwork.core/changelog/paperwork_core.html
 Engine change log: https://paperwork.help/paperwork.core/changelog/scryber_core.html</PackageReleaseNotes>
@@ -39,7 +40,7 @@ Engine change log: https://paperwork.help/paperwork.core/changelog/scryber_core.
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
-    <PackageReference Include="Scryber.Core" Version="9.12.1" />
+    <PackageReference Include="Scryber.Core" Version="9.12.2" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.2" />
   </ItemGroup>
 
