@@ -109,6 +109,15 @@ namespace Paperwork
         /// </summary>
         IDocumentBuilder WithUserPassword(string password);
 
+        // ── Authentication ────────────────────────────────────────────────────
+
+        /// <summary>
+        /// Adds a named token to the request, for the services that load the template's content
+        /// and data - e.g. <c>WithAuthToken("Firebase", idToken)</c> for private assets. A blank
+        /// token adds nothing, and adding the same name again replaces the earlier token.
+        /// </summary>
+        IDocumentBuilder WithAuthToken(string name, string? token);
+
         // ── Form data ─────────────────────────────────────────────────────────
 
         /// <summary>

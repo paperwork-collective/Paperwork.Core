@@ -27,6 +27,7 @@ namespace Paperwork.Generation.v1
         private readonly TemplateDefinitionV1 _definition;
         private readonly List<PaperworkRequestField> _overrides;
         private readonly PaperworkRequestRenderOptions _renderOptions;
+        private readonly List<PaperworkRequestAuthToken> _authTokens = new List<PaperworkRequestAuthToken>();
 
         // Ready-made objects, passed alongside the request
         private readonly PaperworkRequestDirectContent _direct;
@@ -290,6 +291,23 @@ namespace Paperwork.Generation.v1
             return this;
         }
 
+        // ── Authentication ────────────────────────────────────────────────────
+
+        public IDocumentBuilder WithAuthToken(string name, string? token)
+        {
+            if (string.IsNullOrEmpty(name))
+                throw new ArgumentNullException(nameof(name));
+
+            // Nothing to send - leave any earlier token with this name in place
+            if (string.IsNullOrWhiteSpace(token))
+                return this;
+
+            // The generator copies these into a dictionary by name, so a name can only be there once
+            _authTokens.RemoveAll(t => string.Equals(t.Name, name, StringComparison.Ordinal));
+            _authTokens.Add(new PaperworkRequestAuthToken { Name = name, Token = token });
+            return this;
+        }
+
         // ── Terminal operations ───────────────────────────────────────────────
 
         public Task<PaperworkResult> BuildAsync()
@@ -311,7 +329,8 @@ namespace Paperwork.Generation.v1
                 Content = configJson,
                 Fields = _overrides,
                 RenderOptions = _renderOptions,
-                DirectContent = _direct.IsEmpty ? null : _direct
+                DirectContent = _direct.IsEmpty ? null : _direct,
+                AuthTokens = new List<PaperworkRequestAuthToken>(_authTokens)
             };
 
             return _factory.Generate(request);
